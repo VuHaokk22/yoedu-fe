@@ -4,7 +4,6 @@ import { App, ConfigProvider, theme as antdTheme } from 'antd';
 import viVN from 'antd/locale/vi_VN';
 import EmptyCustom from '@/shared/components/empty/EmptyCustom';
 import { AppColors } from '@/shared/theme/colors';
-import { AppFontFamily } from '@/shared/theme/fonts';
 import { useTheme } from '@/app/providers/theme/hooks/useTheme';
 
 type AntdProviderProps = {
@@ -27,10 +26,7 @@ const AntdProvider: React.FC<AntdProviderProps> = ({ children }) => {
         token: {
           // Màu chủ đạo của hệ thống (button, link, active,...)
           colorPrimary: AppColors.Primary,
-
-          // Font chữ dùng toàn bộ app
-          fontFamily: AppFontFamily.Primary,
-        },
+        } as any,
 
         // Customize riêng từng component
         components: {

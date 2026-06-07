@@ -16,6 +16,7 @@ import TeacherPage from '@/features/teachers/pages/TeacherPage';
 import CoursePage from '@/features/courses/pages/CoursePage';
 import DashboardPage from '@/features/dashboard/pages/Dashboard';
 import EnrollmentPage from '@/features/enrollments/pages/EnrollmentPage';
+import ParentDashboard from '@/features/parents/pages/ParentDashboard';
 
 export const router = createBrowserRouter([
   /******************** AUTH *********************/
@@ -55,6 +56,10 @@ export const router = createBrowserRouter([
             index: true,
             element: <DashboardPage />,
           },
+            {
+              path: 'parent',
+              element: <ParentDashboard />,
+            },
           {
             path: 'profile',
             element: <UserProfilePage />,

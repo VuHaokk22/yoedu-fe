@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-import { Button, Col, Form } from 'antd';
+import { Button, Form } from 'antd';
 import CardCustom from '@/shared/components/card/CardCustom';
 import { useAppDispatch } from '@/app/redux/hooks';
 import { getMeThunk } from '@/features/auth/store/auth-thunk';
@@ -71,7 +71,7 @@ const StudentInfoForm = ({ student }: Props) => {
       <Form form={form} layout="vertical" onFinish={onFinish}>
         <RowCustom>
           {studentFormFields.map((field) => (
-            <Col key={field.name} span={12}>
+            <div key={field.name} className="mb-4 w-full sm:w-1/2 px-2">
               <Form.Item label={field.label} name={field.name} rules={field.rules}>
                 {(() => {
                   const isDisabled =
@@ -110,7 +110,7 @@ const StudentInfoForm = ({ student }: Props) => {
                   }
                 })()}
               </Form.Item>
-            </Col>
+            </div>
           ))}
         </RowCustom>
 

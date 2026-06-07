@@ -1,13 +1,39 @@
 import { FormFieldType } from '@/shared/types/form-field-type';
 import { rules } from '@/shared/utils/rules';
-import { LockOutlined, MailOutlined } from '@ant-design/icons';
+import { LockOutlined, MailOutlined, PhoneOutlined, UserOutlined } from '@ant-design/icons';
 
 export const registerFormFields = [
+  {
+    name: 'fullName',
+    label: 'Họ và tên',
+    type: FormFieldType.Input,
+    placeholder: 'Họ và tên',
+    icon: UserOutlined,
+    rules: [
+      {
+        required: true,
+        message: 'Vui lòng nhập họ và tên',
+      },
+    ],
+  },
+  {
+    name: 'username',
+    label: 'Tên đăng nhập',
+    type: FormFieldType.Input,
+    placeholder: 'Tên đăng nhập',
+    icon: UserOutlined,
+    rules: [
+      {
+        required: true,
+        message: 'Vui lòng nhập tên đăng nhập',
+      },
+    ],
+  },
   {
     name: 'email',
     label: 'Email',
     type: FormFieldType.Input,
-    placeholder: 'Nhập email',
+    placeholder: 'Email',
     icon: MailOutlined,
     rules: [
       {
@@ -18,10 +44,24 @@ export const registerFormFields = [
     ],
   },
   {
+    name: 'phone',
+    label: 'Số điện thoại',
+    type: FormFieldType.Input,
+    placeholder: 'Số điện thoại',
+    icon: PhoneOutlined,
+    rules: [
+      {
+        required: true,
+        message: 'Vui lòng nhập số điện thoại',
+      },
+      rules.phone,
+    ],
+  },
+  {
     name: 'password',
     label: 'Mật khẩu',
     type: FormFieldType.InputPassword,
-    placeholder: 'Nhập mật khẩu',
+    placeholder: 'Mật khẩu',
     icon: LockOutlined,
     rules: [
       {
@@ -31,12 +71,11 @@ export const registerFormFields = [
       rules.password,
     ],
   },
-
   {
     name: 'confirmPassword',
     label: 'Xác nhận mật khẩu',
     type: FormFieldType.InputPassword,
-    placeholder: 'Nhập lại mật khẩu',
+    placeholder: 'Xác nhận mật khẩu',
     icon: LockOutlined,
     rules: [
       {

@@ -1,10 +1,6 @@
-import { Button, Form, Image } from 'antd';
+import { Button, Form } from 'antd';
 
-import { Link, useNavigate } from 'react-router-dom';
-
-import YoeduLogo from '@/assets/images/yoedu-logo.svg';
-
-import CardCustom from '@/shared/components/card/CardCustom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 
 import { FormFieldType } from '@/shared/types/form-field-type';
 import { useAppSelector, useAppDispatch } from '@/app/redux/hooks';
@@ -15,29 +11,40 @@ import InputCustom from '@/shared/components/input/InputCustom';
 import InputPasswordCustom from '@/shared/components/input/InputPasswordCustom';
 
 type RegisterFormValues = {
+  fullName: string;
+  username: string;
   email: string;
+  phone: string;
   password: string;
   confirmPassword: string;
 };
 
-const RegisterPage = () => {
+export const RegisterPage = () => {
   const dispatch = useAppDispatch();
   const { loading } = useAppSelector((state) => state.auth);
 
   const { showNotification } = useNotification();
 
   const navigate = useNavigate();
+  const location = useLocation();
 
   const [form] = Form.useForm<RegisterFormValues>();
 
   const onFinish = async (values: RegisterFormValues) => {
     try {
-      await dispatch(
-        registerThunk({
-          email: values.email,
-          password: values.password,
-        }),
-      ).unwrap();
+      const params = new URLSearchParams(location.search);
+      const uiRole = params.get('role');
+
+      const payload = {
+        email: values.email,
+        password: values.password,
+        fullName: values.fullName,
+        username: values.username,
+        phone: values.phone,
+        role: uiRole === 'parent' ? 'STUDENT' : undefined,
+      };
+
+      await dispatch(registerThunk(payload)).unwrap();
 
       showNotification(
         'success',
@@ -45,30 +52,26 @@ const RegisterPage = () => {
         'Bạn đã đăng ký tài khoản thành công. Vui lòng đăng nhập để tiếp tục.',
       );
 
-      navigate('/auth/login', { replace: true });
+      if (params.get('role') === 'parent') {
+        navigate('/auth/login?role=parent', { replace: true });
+      } else {
+        navigate('/auth/login', { replace: true });
+      }
     } catch (error: any) {
       showNotification('error', 'Đăng ký thất bại', error || 'Đã xảy ra lỗi. Vui lòng thử lại.');
     }
   };
 
   return (
-    <CardCustom className="w-full max-w-md border-0 shadow-2xl">
-      {/* LOGO */}
-      <div className="mx-auto flex h-24 w-24 items-center justify-center">
-        <Image src={YoeduLogo} preview={false} />
+    <div>
+      <div className="mb-6 text-center">
+        <h1 className="mb-2 text-2xl font-bold text-slate-900">Đăng ký</h1>
+        <p className="text-sm text-slate-500">Tạo tài khoản để bắt đầu sử dụng hệ thống</p>
       </div>
 
-      {/* HEADER */}
-      <div className="mb-2 text-center">
-        <h1 className="mb-2 font-bold text-2xl">Đăng ký</h1>
-
-        <span className="text-gray-500">Tạo tài khoản để bắt đầu sử dụng hệ thống</span>
-      </div>
-
-      {/* FORM */}
       <Form form={form} layout="vertical" autoComplete="off" onFinish={onFinish}>
         {registerFormFields.map((field) => (
-          <Form.Item key={field.name} label={field.label} name={field.name} rules={field.rules}>
+          <Form.Item key={field.name} name={field.name} rules={field.rules}>
             {(() => {
               switch (field.type) {
                 case FormFieldType.InputPassword:
@@ -83,28 +86,20 @@ const RegisterPage = () => {
           </Form.Item>
         ))}
 
-        {/* SUBMIT */}
-        <Form.Item className="mb-4!">
-          <Button loading={loading} htmlType="submit" type="primary" block>
+        <Form.Item className="mb-4">
+          <Button loading={loading} htmlType="submit" type="primary" block size="large" className="rounded-[18px]">
             Đăng ký
           </Button>
         </Form.Item>
       </Form>
 
-      {/* LOGIN */}
-      <div className="text-center">
-        <span className="text-gray-500">Đã có tài khoản? </span>
-
+      <div className="mt-4 text-center">
+        <span className="text-slate-500">Đã có tài khoản? </span>
         <Link to="/auth/login" className="font-medium text-blue-600 hover:text-blue-500">
           Đăng nhập
         </Link>
       </div>
-
-      {/* FOOTER */}
-      <div className="mt-8 text-center">
-        <span className="text-xs text-gray-400">© 2026 YOEDU. Hệ thống quản lý đào tạo.</span>
-      </div>
-    </CardCustom>
+    </div>
   );
 };
 

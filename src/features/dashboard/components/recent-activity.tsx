@@ -27,6 +27,22 @@ const activityConfig = {
     icon: <ClockCircleOutlined />,
     color: 'text-red-500',
   },
+  [ActivityType.STUDENT]: {
+    icon: <UserOutlined />,
+    color: 'text-green-500',
+  },
+  [ActivityType.PAYMENT]: {
+    icon: <ClockCircleOutlined />,
+    color: 'text-yellow-500',
+  },
+  [ActivityType.CLASS]: {
+    icon: <ClockCircleOutlined />,
+    color: 'text-sky-500',
+  },
+  [ActivityType.ABSENCE]: {
+    icon: <ClockCircleOutlined />,
+    color: 'text-red-500',
+  },
 };
 
 const RecentActivity: React.FC<RecentActivityProps> = ({ data }) => {

@@ -1,4 +1,4 @@
-import { Button, Col } from 'antd';
+import { Button } from 'antd';
 
 import type { Dayjs } from 'dayjs';
 import { FormFieldType, type FormFieldTypeKey } from '@/shared/types/form-field-type';
@@ -66,7 +66,7 @@ const FilterTableCustom = ({
 
           <div className="flex w-full flex-wrap">
             {dataFilters.map((filter) => (
-              <Col span={8} key={filter.name} className="mb-4">
+              <div key={filter.name} className="mb-4 w-full md:w-1/3 px-2">
                 {(() => {
                   switch (filter.type) {
                     case FormFieldType.Input:
@@ -110,7 +110,7 @@ const FilterTableCustom = ({
                       return null;
                   }
                 })()}
-              </Col>
+            </div>
             ))}
           </div>
 

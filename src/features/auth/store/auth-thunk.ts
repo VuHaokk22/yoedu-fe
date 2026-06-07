@@ -1,14 +1,12 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
 import { getMeApi, loginApi, registerApi } from '../api/auth-api';
+import type { RegisterPayload } from '../types/auth-type';
 
 export const loginThunk = createAsyncThunk(
   'auth/login',
   async (
-    payload: {
-      email: string;
-      password: string;
-    },
+    payload: RegisterPayload,
     thunkAPI,
   ) => {
     try {

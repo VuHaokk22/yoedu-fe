@@ -1,4 +1,4 @@
-import { Button, Col, Form, Tabs } from 'antd';
+import { Button, Form, Tabs } from 'antd';
 import ModalCustom from '@/shared/components/modal/ModalCustom';
 import { useState, useEffect } from 'react';
 import { FormFieldType, type FormFieldTypeKey } from '../../types/form-field-type';
@@ -154,7 +154,10 @@ const ModalFormCustom = <T,>({
                 {section.fields
                   .filter((field) => mode === FormModalMode.CREATE || field.name !== 'password') // Nếu EDIT, VIEW THÌ KHÔNG HIỂN THỊ TRƯỜNG PASSWORD
                   .map((field) => (
-                    <Col key={field.name as string} span={field.col || 12}>
+                    <div
+                      key={field.name as string}
+                      className={`mb-4 w-full ${field.col === 12 ? 'sm:w-1/2' : 'sm:w-full'} px-2`}
+                    >
                       <Form.Item
                         name={field.name as string}
                         label={field.label}
@@ -246,7 +249,7 @@ const ModalFormCustom = <T,>({
                           }
                         })()}
                       </Form.Item>
-                    </Col>
+                    </div>
                   ))}
               </RowCustom>
             ),

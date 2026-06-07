@@ -1,5 +1,5 @@
 import { useAppSelector, useAppDispatch } from '@/app/redux/hooks';
-import { Button, Col, Flex, Form } from 'antd';
+import { Button, Flex, Form } from 'antd';
 import { generalInfoFormFields } from '../contants/general-info-form-fields';
 import CardCustom from '@/shared/components/card/CardCustom';
 import type { User } from '../types/user-type';
@@ -66,7 +66,10 @@ const GeneralInfoTab = () => {
             {generalInfoFormFields
               .filter((field) => field.name !== 'password')
               .map((field) => (
-                <Col key={field.name} span={field.col || 12}>
+                <div
+                  key={field.name}
+                  className={`mb-4 w-full ${field.col === 12 ? 'sm:w-1/2' : 'sm:w-full'} px-2`}
+                >
                   <Form.Item label={field.label} name={field.name} rules={field.rules}>
                     {(() => {
                       switch (field.type) {
@@ -94,7 +97,7 @@ const GeneralInfoTab = () => {
                       }
                     })()}
                   </Form.Item>
-                </Col>
+                </div>
               ))}
           </RowCustom>
 

@@ -4,14 +4,15 @@
 
 Thiết lập môi trường React + TypeScript chuẩn để:
 
-* Code dễ đọc, dễ maintain
-* Làm việc nhóm hiệu quả
-* Tránh bug cơ bản ngay từ đầu
+- Code dễ đọc, dễ maintain
+- Làm việc nhóm hiệu quả
+- Tránh bug cơ bản ngay từ đầu
 
 ## 📌 THỐNG NHẤT QUY TẮC ĐẶT TÊN
-* 🔠 **UpperCamelCase:** Class, Interface, Type Alias, Enum, Decorator, React/Vue Component.
-* 🔡 **lowerCamelCase:** Biến, Tham số (Parameter), Hàm, Thuộc tính (Property), Phương thức (Method).
-* 🔤 **CONSTANT_CASE:** Hằng số cấu hình toàn cục tĩnh, bất biến.
+
+- 🔠 **UpperCamelCase:** Class, Interface, Type Alias, Enum, Decorator, React/Vue Component.
+- 🔡 **lowerCamelCase:** Biến, Tham số (Parameter), Hàm, Thuộc tính (Property), Phương thức (Method).
+- 🔤 **CONSTANT_CASE:** Hằng số cấu hình toàn cục tĩnh, bất biến.
 
 ---
 
@@ -25,8 +26,8 @@ npm create vite@latest
 
 👉 Chọn:
 
-* Framework: React
-* Variant: TypeScript
+- Framework: React
+- Variant: TypeScript
 
 ---
 
@@ -53,9 +54,9 @@ npm run dev
 
 Xóa các file không cần thiết:
 
-* `src/assets/`
-* `src/App.css`
-* `src/index.css` (tuỳ chọn)
+- `src/assets/`
+- `src/App.css`
+- `src/index.css` (tuỳ chọn)
 
 ---
 
@@ -83,9 +84,9 @@ mkdir src/app src/features src/shared
 
 Chứa config cấp cao:
 
-* Router
-* Provider
-* Layout
+- Router
+- Provider
+- Layout
 
 #### `features/`
 
@@ -101,10 +102,10 @@ features/
 
 Chứa code dùng chung:
 
-* components
-* hooks
-* utils
-* constants
+- components
+- hooks
+- utils
+- constants
 
 ---
 
@@ -147,8 +148,8 @@ export default defineConfig({
 
 👉 Áp dụng khi:
 
-* chạy `npm run dev`
-* build production
+- chạy `npm run dev`
+- build production
 
 ---
 
@@ -175,13 +176,13 @@ export default defineConfig({
 
 **ESLint**
 
-* Phát hiện bug sớm
-* Enforce coding rules
+- Phát hiện bug sớm
+- Enforce coding rules
 
 **Prettier**
 
-* Format code tự động
-* Đồng nhất style
+- Format code tự động
+- Đồng nhất style
 
 ---
 
@@ -204,10 +205,7 @@ export default tseslint.config(
   { ignores: ['dist'] },
 
   {
-    extends: [
-      js.configs.recommended,
-      ...tseslint.configs.recommended,
-    ],
+    extends: [js.configs.recommended, ...tseslint.configs.recommended],
 
     files: ['**/*.{ts,tsx}'],
 
@@ -218,7 +216,7 @@ export default tseslint.config(
       // TypeScript
       '@typescript-eslint/no-unused-vars': 'warn',
     },
-  }
+  },
 );
 ```
 
@@ -242,9 +240,9 @@ export default tseslint.config(
 
 ## 💡 Lưu ý quan trọng
 
-* ESLint ≠ Prettier
-* ESLint → kiểm tra lỗi
-* Prettier → format code
+- ESLint ≠ Prettier
+- ESLint → kiểm tra lỗi
+- Prettier → format code
 
 👉 Nên dùng cả hai
 
@@ -252,19 +250,19 @@ export default tseslint.config(
 
 ## ✅ Kết quả sau khi setup
 
-* ✅ Project React + TypeScript chạy được
-* ✅ Cấu trúc folder rõ ràng
-* ✅ Alias import gọn
-* ✅ ESLint cảnh báo lỗi
-* ✅ Prettier format code tự động
+- ✅ Project React + TypeScript chạy được
+- ✅ Cấu trúc folder rõ ràng
+- ✅ Alias import gọn
+- ✅ ESLint cảnh báo lỗi
+- ✅ Prettier format code tự động
 
 ---
 
 ## 🚀 Bước tiếp theo
 
-* Setup Router
-* Setup Layout
-* Làm feature đầu tiên (Auth)
+- Setup Router
+- Setup Layout
+- Làm feature đầu tiên (Auth)
 
 ---
 

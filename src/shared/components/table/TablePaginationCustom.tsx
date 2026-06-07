@@ -30,17 +30,19 @@ const TablePaginationCustom = <T extends object>({
         columns={columns}
         dataSource={data}
         loading={loading}
-        pagination={{
-          current: pagination.page,
-          pageSize: pagination.limit,
-          total: pagination.total,
+        pagination={
+          {
+            current: pagination.page,
+            pageSize: pagination.limit,
+            total: pagination.total,
 
-          showSizeChanger: true,
+            showSizeChanger: true,
 
-          onChange: (page, pageSize) => {
-            onChangePage(page, pageSize);
-          },
-        }}
+            onChange: (page: number, pageSize?: number) => {
+              onChangePage(page, pageSize ?? pagination.limit);
+            },
+          } as any
+        }
         className={`py-2 ${className}`}
       />
     </CardCustom>
